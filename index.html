@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXORA DIGITAL | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <img src="nexora-logo.webp" alt="Nexora Logo" class="brand-logo">
+            <div>
+                <h2>NEXORA</h2>
+                <span>DIGITAL</span>
+            </div>
+            <button class="close-sidebar" id="closeSidebar"><i data-lucide="x"></i></button>
+        </div>
+
+        <div class="workspace">
+            <div class="workspace-icon"><i data-lucide="layers"></i></div>
+            <div>
+                <strong>Workspace</strong>
+                <small>Personal account</small>
+            </div>
+            <i data-lucide="chevron-down" class="workspace-arrow"></i>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="profile">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </button>
+
+            <button class="nav-item" data-page="services">
+                <i data-lucide="briefcase-business"></i>
+                <span>My Services</span>
+            </button>
+
+            <button class="nav-item" data-page="web">
+                <i data-lucide="code-2"></i>
+                <span>Web Development</span>
+            </button>
+
+            <button class="nav-item" data-page="learning">
+                <i data-lucide="graduation-cap"></i>
+                <span>Learning</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+            <button class="nav-item" data-page="orders">
+                <i data-lucide="shopping-bag"></i>
+                <span>My Orders</span>
+                <span class="nav-badge">0</span>
+            </button>
+
+            <button class="nav-item" data-page="earnings">
+                <i data-lucide="wallet"></i>
+                <span>Earnings & Finance</span>
+            </button>
+
+            <button class="nav-item" data-page="membership">
+                <i data-lucide="crown"></i>
+                <span>Membership</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-label">PREFERENCES</div>
+
+        <nav class="navigation">
+            <button class="nav-item" data-page="settings">
+                <i data-lucide="settings-2"></i>
+                <span>Settings</span>
+            </button>
+
+            <button class="nav-item" data-page="contact">
+                <i data-lucide="headset"></i>
+                <span>Contact Support</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i data-lucide="messages-square"></i></div>
+                <h4>Need some help?</h4>
+                <p>Our support team is here to assist you.</p>
+                <button onclick="contactWhatsApp()">Get Support <i data-lucide="arrow-up-right"></i></button>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="avatar" id="sideAvatar">S</div>
+                <div class="sidebar-user-info">
+                    <strong id="sideName">Shaaf Ahmad</strong>
+                    <small>Member account</small>
+                </div>
+                <button class="more-button" onclick="showPage('settings')">
+                    <i data-lucide="more-horizontal"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    <span>NEXORA</span>
+                    <i data-lucide="chevron-right"></i>
+                    <strong id="pageTitle">Dashboard</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search anything...">
+                    <kbd>⌘ K</kbd>
+                </div>
+
+                <button class="icon-button notification-button" onclick="showNotification('You are all caught up!')">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-profile" onclick="showPage('profile')">
+                    <div class="avatar small-avatar" id="topAvatar">S</div>
+                    <div>
+                        <strong id="topUserName">Shaaf Ahmad</strong>
+                        <small>Personal Account</small>
+                    </div>
+                    <i data-lucide="chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="page-dashboard">
+
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow"><span class="live-dot"></span> YOUR DIGITAL WORKSPACE</div>
+                        <h1>Welcome back, <span id="welcomeName">Shaaf</span>!</h1>
+                        <p>Manage your projects, explore services and grow your digital journey.</p>
+                    </div>
+
+                    <button class="primary-button" onclick="showPage('services')">
+                        <i data-lucide="plus"></i> Explore Services
+                    </button>
+                </div>
+
+                <!-- HERO -->
+                <div class="hero-banner">
+                    <div class="hero-content">
+                        <div class="hero-tag"><i data-lucide="sparkles"></i> NEXORA DIGITAL EXPERIENCE</div>
+                        <h2>Turn Your Ideas<br>Into <span>Digital Reality.</span></h2>
+                        <p>Discover professional digital services, build your skills and bring your next big idea to life.</p>
+
+                        <div class="hero-buttons">
+                            <button class="hero-white-button" onclick="showPage('services')">
+                                Explore Services <i data-lucide="arrow-up-right"></i>
+                            </button>
+                            <button class="hero-outline-button" onclick="showPage('profile')">
+                                View Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+                        <div class="hero-glass">
+                            <i data-lucide="command"></i>
+                            <span>NEXORA</span>
+                            <small>CREATE • BUILD • GROW</small>
+                        </div>
+                        <div class="floating-card floating-top">
+                            <i data-lucide="zap"></i>
+                            <span>Creative Ideas</span>
+                        </div>
+                        <div class="floating-card floating-bottom">
+                            <i data-lucide="trending-up"></i>
+                            <span>Grow Your Skills</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- STATS -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Overview</h2>
+                        <p>Your workspace at a glance</p>
+                    </div>
+                    <span class="period-label"><i data-lucide="calendar-days"></i> Account Overview</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon purple"><i data-lucide="shopping-bag"></i></div>
+                            <span class="stat-status">Overview</span>
+                        </div>
+                        <h3>0</h3>
+                        <p>Total Orders</p>
+                        <div class="stat-footer"><i data-lucide="info"></i> Your order activity</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon blue"><i data-lucide="wallet"></i></div>
+                            <span class="stat-status">Overview</span>
+                        </div>
+                        <h3>$0.00</h3>
+                        <p>Total Earnings</p>
+                        <div class="stat-footer"><i data-lucide="info"></i> Earnings summary</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon orange"><i data-lucide="briefcase-business"></i></div>
+                            <span class="stat-status">Overview</span>
+                        </div>
+                        <h3>0</h3>
+                        <p>Active Projects</p>
+                        <div class="stat-footer"><i data-lucide="info"></i> Project activity</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <div class="stat-icon green"><i data-lucide="graduation-cap"></i></div>
+                            <span class="stat-status">Overview</span>
+                        </div>
+                        <h3>0</h3>
+                        <p>Courses Enrolled</p>
+                        <div class="stat-footer"><i data-lucide="info"></i> Learning progress</div>
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD LOWER -->
+                <div class="dashboard-grid">
+
+                    <div class="panel activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent Activity</h2>
+                                <p>Your latest workspace updates</p>
+                            </div>
+                            <button class="text-button" onclick="showPage('orders')">View All <i data-lucide="arrow-right"></i></button>
+                        </div>
+
+                        <div class="empty-state">
+                            <div class="empty-icon"><i data-lucide="inbox"></i></div>
+                            <h3>No activity yet</h3>
+                            <p>Your recent orders and activities will appear here.</p>
+                            <button class="soft-button" onclick="showPage('services')">Explore Services</button>
+                        </div>
+                    </div>
+
+                    <div class="panel membership-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Your Membership</h2>
+                                <p>Unlock your workspace</p>
+                            </div>
+                            <i data-lucide="crown" class="heading-crown"></i>
+                        </div>
+
+                        <div class="membership-mini">
+                            <div class="membership-mini-icon"><i data-lucide="gem"></i></div>
+                            <h3>Free Trial</h3>
+                            <p>Explore NEXORA DIGITAL with a 7-day free trial.</p>
+                            <div class="trial-line"><span></span></div>
+                            <small>7-day trial period</small>
+                            <button class="primary-button full-button" onclick="showPage('membership')">View Plans <i data-lucide="arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- SERVICES PREVIEW -->
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Digital Services</h2>
+                        <p>Find the right service for your next project</p>
+                    </div>
+                    <button class="text-button" onclick="showPage('services')">See All <i data-lucide="arrow-right"></i></button>
+                </div>
+
+                <div class="service-grid">
+
+                    <div class="service-card">
+                        <div class="service-icon service-purple"><i data-lucide="monitor"></i></div>
+                        <span class="service-category">DEVELOPMENT</span>
+                        <h3>Website Development</h3>
+                        <p>Modern, responsive and professional websites for your business.</p>
+                        <button onclick="showPage('web')">Explore Service <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-orange"><i data-lucide="palette"></i></div>
+                        <span class="service-category">DESIGN</span>
+                        <h3>Logo & Brand Design</h3>
+                        <p>Creative branding and visual identity for your business.</p>
+                        <button onclick="contactWhatsApp()">Get Started <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-green"><i data-lucide="video"></i></div>
+                        <span class="service-category">CREATIVE</span>
+                        <h3>Video Editing</h3>
+                        <p>Engaging video editing for social media and businesses.</p>
+                        <button onclick="contactWhatsApp()">Get Started <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+            <section class="page" id="page-profile">
+
+                <div class="page-intro">
+                    <div>
+                        <div class="eyebrow">PERSONAL INFORMATION</div>
+                        <h1>My Profile</h1>
+                        <p>Manage your personal information and public profile.</p>
+                    </div>
+                    <button class="primary-button" onclick="saveProfile()"><i data-lucide="save"></i> Save Changes</button>
+                </div>
+
+                <div class="profile-cover">
+                    <div class="cover-decoration"></div>
+                    <span>YOUR NEXORA PROFILE</span>
+                </div>
+
+                <div class="profile-layout">
+                    <div class="panel profile-card">
+                        <div class="profile-photo-wrap">
+                            <div class="profile-photo avatar" id="profileAvatar">S</div>
+                            <label for="photoInput" class="photo-edit"><i data-lucide="camera"></i></label>
+                            <input type="file" id="photoInput" accept="image/*" hidden>
+                        </div>
+
+                        <h2 id="profileName">Shaaf Ahmad</h2>
+                        <p id="profileUsername">@shaafahmad</p>
+                        <span class="member-pill"><i data-lucide="badge-check"></i> NEXORA Member</span>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-detail"><i data-lucide="map-pin"></i> Pakistan</div>
+                        <div class="profile-detail"><i data-lucide="briefcase-business"></i> Digital Creator</div>
+                    </div>
+
+                    <div class="panel profile-form">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Personal Details</h2>
+                                <p>Update your profile information</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input id="editName" type="text" placeholder="Enter your name">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input id="editUsername" type="text" placeholder="@username">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>About Me</label>
+                                <textarea id="editBio" rows="4" placeholder="Write something about yourself..."></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Skills</label>
+                                <input id="editSkills" type="text" placeholder="Web Design, HTML, Graphic Design...">
+                            </div>
+                        </div>
+
+                        <button class="primary-button" onclick="saveProfile()">Save Profile</button>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- SERVICES -->
+            <section class="page" id="page-services">
+
+                <div class="page-intro">
+                    <div>
+                        <div class="eyebrow">OUR DIGITAL SOLUTIONS</div>
+                        <h1>My Services</h1>
+                        <p>Explore digital solutions for your ideas and business.</p>
+                    </div>
+                </div>
+
+                <div class="service-grid large-service-grid">
+
+                    <div class="service-card">
+                        <div class="service-icon service-purple"><i data-lucide="code-2"></i></div>
+                        <span class="service-category">DEVELOPMENT</span>
+                        <h3>Website Development</h3>
+                        <p>Business websites, portfolios, landing pages and custom websites.</p>
+                        <button onclick="showPage('web')">View Details <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-orange"><i data-lucide="pen-tool"></i></div>
+                        <span class="service-category">GRAPHIC DESIGN</span>
+                        <h3>Logo Design</h3>
+                        <p>Professional logo concepts and brand identity design.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-green"><i data-lucide="clapperboard"></i></div>
+                        <span class="service-category">VIDEO EDITING</span>
+                        <h3>Video Editing</h3>
+                        <p>Creative editing for videos, reels and promotional content.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-blue"><i data-lucide="megaphone"></i></div>
+                        <span class="service-category">MARKETING</span>
+                        <h3>Social Media Design</h3>
+                        <p>Creative posts, banners and promotional designs.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-pink"><i data-lucide="image"></i></div>
+                        <span class="service-category">CREATIVE DESIGN</span>
+                        <h3>Thumbnail Design</h3>
+                        <p>Eye-catching thumbnails for videos and online content.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-teal"><i data-lucide="file-code"></i></div>
+                        <span class="service-category">CUSTOM SOLUTIONS</span>
+                        <h3>Custom Digital Projects</h3>
+                        <p>Discuss your unique digital project with our team.</p>
+                        <button onclick="contactWhatsApp()">Discuss Project <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- WEB DEVELOPMENT -->
+            <section class="page" id="page-web">
+
+                <div class="page-intro">
+                    <div>
+                        <div class="eyebrow">BUILD YOUR ONLINE PRESENCE</div>
+                        <h1>Web Development</h1>
+                        <p>Professional websites designed around your goals.</p>
+                    </div>
+                </div>
+
+                <div class="web-hero">
+                    <div>
+                        <span class="web-tag">NEXORA DEVELOPMENT STUDIO</span>
+                        <h2>Your Business<br>Deserves a <span>Better Website.</span></h2>
+                        <p>From business websites to modern portfolios, bring your online vision to life.</p>
+                        <button class="hero-white-button" onclick="contactWhatsApp()">Start Your Project <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+                    <div class="web-visual"><i data-lucide="monitor"></i><span>01</span><span>WEB EXPERIENCE</span></div>
+                </div>
+
+                <div class="section-heading">
+                    <div><h2>Development Solutions</h2><p>Choose the type of website you need</p></div>
+                </div>
+
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-icon service-purple"><i data-lucide="building-2"></i></div>
+                        <h3>Business Website</h3>
+                        <p>Present your business professionally online.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-blue"><i data-lucide="user-round"></i></div>
+                        <h3>Portfolio Website</h3>
+                        <p>Showcase your work, skills and achievements.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon service-green"><i data-lucide="shopping-cart"></i></div>
+                        <h3>E-commerce Website</h3>
+                        <p>Display products and build your online store.</p>
+                        <button onclick="contactWhatsApp()">Apply Now <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- LEARNING -->
+            <section class="page" id="page-learning">
+
+                <div class="page-intro">
+                    <div>
+                        <div class="eyebrow">LEARN SOMETHING NEW</div>
+                        <h1>Learning Center</h1>
+                        <p>Explore courses and improve your digital skills.</p>
+                    </div>
+                </div>
+
+                <div class="learning-banner">
+                    <div>
+                        <span>LEARN • PRACTICE • GROW</span>
+                        <h2>Invest in Your<br><strong>Digital Future.</strong></h2>
+                        <p>Discover learning opportunities and develop new skills.</p>
+                    </div>
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+
+                <div class="section-heading">
+                    <div><h2>Available Courses</h2><p>Explore learning opportunities</p></div>
+                </div>
+
+                <div class="service-grid">
+
+                    <div class="course-card">
+                        <div class="course-art course-art-purple"><i data-lucide="code-2"></i><span>01</span></div>
+                        <div class="course-content">
+                            <span class="service-category">DEVELOPMENT</span>
+                            <h3>Web Development Basics</h3>
+                            <p>Learn the fundamentals of building websites.</p>
+                            <div class="course-bottom"><strong>Contact for Price</strong><button onclick="contactWhatsApp()">Enquire Now</button></div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-art course-art-orange"><i data-lucide="palette"></i><span>02</span></div>
+                        <div class="course-content">
+                            <span class="service-category">DESIGN</span>
+                            <h3>Graphic Design Basics</h3>
+                            <p>Explore creative design and visual communication.</p>
+                            <div class="course-bottom"><strong>Contact for Price</strong><button onclick="contactWhatsApp()">Enquire Now</button></div>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-art course-art-blue"><i data-lucide="video"></i><span>03</span></div>
+                        <div class="course-content">
+                            <span class="service-category">CREATIVE</span>
+                            <h3>Video Editing Basics</h3>
+                            <p>Discover editing concepts and creative workflows.</p>
+                            <div class="course-bottom"><strong>Contact for Price</strong><button onclick="contactWhatsApp()">Enquire Now</button></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- ORDERS -->
+            <section class="page" id="page-orders">
+                <div class="page-intro">
+                    <div><div class="eyebrow">PROJECT MANAGEMENT</div><h1>My Orders</h1><p>Track and manage your service orders.</p></div>
+                    <button class="primary-button" onclick="showPage('services')"><i data-lucide="plus"></i> New Order</button>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading"><div><h2>All Orders</h2><p>Your order history will appear here.</p></div></div>
+                    <div class="empty-state">
+                        <div class="empty-icon"><i data-lucide="package-open"></i></div>
+                        <h3>No orders found</h3>
+                        <p>You haven't placed any orders yet.</p>
+                        <button class="primary-button" onclick="showPage('services')">Browse Services</button>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- EARNINGS -->
+            <section class="page" id="page-earnings">
+                <div class="page-intro">
+                    <div><div class="eyebrow">FINANCIAL OVERVIEW</div><h1>Earnings & Finance</h1><p>View your financial activity and earnings summary.</p></div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon green"><i data-lucide="wallet"></i></div><h3>$0.00</h3><p>Total Earnings</p></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i data-lucide="clock"></i></div><h3>$0.00</h3><p>Pending Balance</p></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i data-lucide="credit-card"></i></div><h3>$0.00</h3><p>Total Withdrawals</p></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading"><div><h2>Transaction History</h2><p>Your transactions will appear here.</p></div></div>
+                    <div class="empty-state">
+                        <div class="empty-icon"><i data-lucide="receipt"></i></div>
+                        <h3>No transactions yet</h3>
+                        <p>Your financial history is currently empty.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- MEMBERSHIP -->
+            <section class="page" id="page-membership">
+
+                <div class="page-intro">
+                    <div><div class="eyebrow">MEMBERSHIP & PLANS</div><h1>Choose Your Plan</h1><p>Explore NEXORA DIGITAL membership options.</p></div>
+                </div>
+
+                <div class="membership-intro">
+                    <i data-lucide="crown"></i>
+                    <h2>Choose How You Want to Grow.</h2>
+                    <p>Start with a free trial and explore the available membership options.</p>
+                </div>
+
+                <div class="pricing-grid">
+
+                    <div class="price-card">
+                        <div class="price-icon"><i data-lucide="gift"></i></div>
+                        <span class="price-label">GET STARTED</span>
+                        <h3>Free Trial</h3>
+                        <div class="price">$0 <small>/ 7 days</small></div>
+                        <p>Explore the platform before choosing a paid plan.</p>
+                        <ul>
+                            <li><i data-lucide="check"></i> 7-day trial period</li>
+                            <li><i data-lucide="check"></i> Explore the dashboard</li>
+                            <li><i data-lucide="check"></i> Browse services</li>
+                        </ul>
+                        <button class="soft-button full-button" onclick="startTrial()">Start Free Trial</button>
+                    </div>
+
+                    <div class="price-card featured-price">
+                        <div class="popular-label">POPULAR</div>
+                        <div class="price-icon"><i data-lucide="zap"></i></div>
+                        <span class="price-label">MONTHLY ACCESS</span>
+                        <h3>Monthly</h3>
+                        <div class="price">$9.99 <small>/ month</small></div>
+                        <div class="local-price">Rs. 2,799</div>
+                        <ul>
+                            <li><i data-lucide="check"></i> Monthly membership</li>
+                            <li><i data-lucide="check"></i> Platform access</li>
+                            <li><i data-lucide="check"></i> Membership support</li>
+                        </ul>
+                        <button class="primary-button full-button" onclick="showPaymentInfo('Monthly','$9.99','Rs. 2,799')">Choose Plan</button>
+                    </div>
+
+                    <div class="price-card">
+                        <div class="price-icon"><i data-lucide="gem"></i></div>
+                        <span class="price-label">THREE MONTHS</span>
+                        <h3>Quarterly</h3>
+                        <div class="price">$27.99 <small>/ 3 months</small></div>
+                        <div class="local-price">Rs. 7,899</div>
+                        <ul>
+                            <li><i data-lucide="check"></i> 3-month membership</li>
+                            <li><i data-lucide="check"></i> Platform access</li>
+                            <li><i data-lucide="check"></i> Membership support</li>
+                        </ul>
+                        <button class="primary-button full-button" onclick="showPaymentInfo('3 Months','$27.99','Rs. 7,899')">Choose Plan</button>
+                    </div>
+
+                    <div class="price-card">
+                        <div class="price-icon"><i data-lucide="crown"></i></div>
+                        <span class="price-label">SIX MONTHS</span>
+                        <h3>Half Yearly</h3>
+                        <div class="price">$49.99 <small>/ 6 months</small></div>
+                        <div class="local-price">Rs. 13,999</div>
+                        <ul>
+                            <li><i data-lucide="check"></i> 6-month membership</li>
+                            <li><i data-lucide="check"></i> Platform access</li>
+                            <li><i data-lucide="check"></i> Membership support</li>
+                        </ul>
+                        <button class="primary-button full-button" onclick="showPaymentInfo('6 Months','$49.99','Rs. 13,999')">Choose Plan</button>
+                    </div>
+
+                    <div class="price-card">
+                        <div class="price-icon"><i data-lucide="trophy"></i></div>
+                        <span class="price-label">BEST LONG-TERM</span>
+                        <h3>Yearly</h3>
+                        <div class="price">$89.99 <small>/ year</small></div>
+                        <div class="local-price">Rs. 24,999</div>
+                        <ul>
+                            <li><i data-lucide="check"></i> 12-month membership</li>
+                            <li><i data-lucide="check"></i> Platform access</li>
+                            <li><i data-lucide="check"></i> Membership support</li>
+                        </ul>
+                        <button class="primary-button full-button" onclick="showPaymentInfo('Yearly','$89.99','Rs. 24,999')">Choose Plan</button>
+                    </div>
+
+                </div>
+
+                <div class="payment-note">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                        <strong>Secure Payment Information</strong>
+                        <p>Payment instructions are displayed for information. Payment verification and membership activation are not connected yet. No automatic charges are made.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="page" id="page-settings">
+                <div class="page-intro">
+                    <div><div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div><h1>Settings</h1><p>Manage your account preferences.</p></div>
+                </div>
+
+                <div class="settings-layout">
+                    <div class="panel settings-panel">
+                        <div class="panel-heading"><div><h2>Account Settings</h2><p>Basic account information</p></div></div>
+                        <div class="setting-row">
+                            <div class="setting-icon"><i data-lucide="user-round"></i></div>
+                            <div><strong>Profile Information</strong><p>Update your name, username and bio.</p></div>
+                            <button class="soft-button" onclick="showPage('profile')">Manage</button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-icon"><i data-lucide="bell"></i></div>
+                            <div><strong>Notifications</strong><p>View your workspace notifications.</p></div>
+                            <button class="soft-button" onclick="showNotification('You are all caught up!')">View</button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-icon"><i data-lucide="shield-check"></i></div>
+                            <div><strong>Privacy & Security</strong><p>Account security features will be available later.</p></div>
+                            <span class="coming-soon">Coming Soon</span>
+                        </div>
+                    </div>
+
+                    <div class="panel settings-panel">
+                        <div class="panel-heading"><div><h2>Support</h2><p>Need assistance?</p></div></div>
+                        <div class="setting-row">
+                            <div class="setting-icon"><i data-lucide="headset"></i></div>
+                            <div><strong>Contact Support</strong><p>Talk to our support team.</p></div>
+                            <button class="soft-button" onclick="contactWhatsApp()">Contact</button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-icon"><i data-lucide="refresh-ccw"></i></div>
+                            <div><strong>Reset Local Profile</strong><p>Clear profile data saved in this browser.</p></div>
+                            <button class="danger-button" onclick="resetProfile()">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- CONTACT -->
+            <section class="page" id="page-contact">
+                <div class="page-intro">
+                    <div><div class="eyebrow">WE ARE HERE TO HELP</div><h1>Contact Support</h1><p>Have a question? Get in touch with our team.</p></div>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-banner">
+                        <i data-lucide="headset"></i>
+                        <h2>Let's Talk About<br>Your Next Project.</h2>
+                        <p>Contact NEXORA DIGITAL for service enquiries and support.</p>
+                        <button class="hero-white-button" onclick="contactWhatsApp()">Chat on WhatsApp <i data-lucide="arrow-up-right"></i></button>
+                    </div>
+
+                    <div class="panel contact-details">
+                        <h2>Contact Information</h2>
+                        <div class="contact-item"><div class="contact-icon"><i data-lucide="message-circle"></i></div><div><strong>WhatsApp</strong><p>0309 8304711</p></div></div>
+                        <div class="contact-item"><div class="contact-icon"><i data-lucide="globe"></i></div><div><strong>Platform</strong><p>NEXORA DIGITAL</p></div></div>
+                        <div class="contact-item"><div class="contact-icon"><i data-lucide="map-pin"></i></div><div><strong>Location</strong><p>Pakistan</p></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>© 2026 NEXORA DIGITAL. All rights reserved.</span>
+                <span>Designed for your digital journey <i data-lucide="heart"></i></span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+
+<!-- NOTIFICATION -->
+<div class="toast" id="toast">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Success</span>
+</div>
+
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closePaymentModal()"><i data-lucide="x"></i></button>
+        <div class="modal-icon"><i data-lucide="credit-card"></i></div>
+        <span class="eyebrow">MEMBERSHIP PAYMENT</span>
+        <h2 id="modalPlanName">Monthly Plan</h2>
+        <div class="modal-price" id="modalPlanPrice">$9.99</div>
+        <p class="modal-local-price" id="modalLocalPrice">Rs. 2,799</p>
+
+        <div class="payment-method">
+            <div><strong>JazzCash / Easypaisa</strong><span>Account Holder: Shaaf Ahmad</span></div>
+            <strong>03098304711</strong>
+        </div>
+
+        <p class="modal-disclaimer">This is a demo payment screen. Payment verification and automatic membership activation are not available yet.</p>
+        <button class="primary-button full-button" onclick="contactWhatsApp()">Contact for Payment</button>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
