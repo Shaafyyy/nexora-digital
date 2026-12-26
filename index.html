@@ -182,42 +182,159 @@ document.getElementById('voiceCreateProject')?.addEventListener('click',()=>{con
   <p style="color:#778197;font-size:11px;margin-top:20px">Google sign-in is protected by Supabase Authentication.</p>
  </div>
 </div>
+
 <div id="nexoraAccountChip" style="position:fixed;right:18px;bottom:18px;z-index:9000;display:none;background:#111827;color:#fff;border:1px solid #d6b36a;border-radius:12px;padding:10px 13px;font:12px Arial;box-shadow:0 8px 30px #0003">
- <span id="nexoraAccountText"></span> <button id="nexoraSignOut" type="button" style="margin-left:10px;border:0;border-radius:7px;padding:6px 9px;cursor:pointer">Sign out</button>
+ <span id="nexoraAccountText"></span>
+ <button id="nexoraSignOut" type="button" style="margin-left:10px;border:0;border-radius:7px;padding:6px 9px;cursor:pointer">Sign out</button>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-(function(){
- const SUPABASE_URL='https://umbutajpqzenaplwydgi.supabase.co';
- const SUPABASE_PUBLIC_KEY='sb_publishable_DM3bDnVV4SI4mEY_zJynZQ_jQ4Kr6ic';
- const CEO_EMAILS=['shaafahmad39@gmail.com','ali98km09@gmail.com'];
- const gate=document.getElementById('nexoraAuthGate');
- const loginBtn=document.getElementById('nexoraGoogleLogin');
- const msg=document.getElementById('nexoraAuthMessage');
- const chip=document.getElementById('nexoraAccountChip');
- const accountText=document.getElementById('nexoraAccountText');
- if(!window.supabase){gate.style.display='flex';msg.textContent='Authentication library load nahi hui. Page refresh karein.';return;}
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLIC_KEY);
+(async function(){
+
+ const SUPABASE_URL = 'https://umbutajpqzenaplwydgi.supabase.co';
+
+ const SUPABASE_PUBLIC_KEY = 'sb_publishable_DM3bDnVV4SI4mEY_zJynZQ_jQ4Kr6ic';
+
+ const CEO_EMAILS = [
+  'shaafahmad39@gmail.com',
+  'ali98km09@gmail.com'
+ ];
+
+ const gate = document.getElementById('nexoraAuthGate');
+ const loginBtn = document.getElementById('nexoraGoogleLogin');
+ const msg = document.getElementById('nexoraAuthMessage');
+ const chip = document.getElementById('nexoraAccountChip');
+ const accountText = document.getElementById('nexoraAccountText');
+
  function showAccount(user){
-  if(!user){gate.style.display='flex';chip.style.display='none';return;}
-  gate.style.display='none';chip.style.display='block';
-  const email=(user.email||'').toLowerCase();
-  const isCEO=CEO_EMAILS.includes(email);
-  accountText.textContent=(isCEO?'CEO · ':'Member · ')+email;
-  document.documentElement.dataset.nexoraRole=isCEO?'ceo':'member';
+
+  if(!user){
+   gate.style.display = 'flex';
+   chip.style.display = 'none';
+   return;
+  }
+
+  gate.style.display = 'none';
+  chip.style.display = 'block';
+
+  const email = (user.email || '').toLowerCase();
+  const isCEO = CEO_EMAILS.includes(email);
+
+  accountText.textContent =
+   (isCEO ? 'CEO · ' : 'Member · ') + email;
+
+  document.documentElement.dataset.nexoraRole =
+   isCEO ? 'ceo' : 'member';
  }
- loginBtn.addEventListener('click',async function(){
-  msg.textContent='';loginBtn.disabled=true;loginBtn.textContent='Connecting...';
-  const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname,queryParams:{prompt:'select_account'}}});
-  if(error){msg.textContent=error.message;loginBtn.disabled=false;loginBtn.textContent='Continue with Google';}
- });
- document.getElementById('nexoraSignOut').addEventListener('click',async function(){await client.auth.signOut();showAccount(null);});
- client.auth.onAuthStateChange(function(_event,session){showAccount(session?.user||null);});
- client.auth.getSession().then(function({data,error}){if(error){msg.textContent=error.message;}showAccount(data.session?.user||null);});
+
+ try {
+
+  if(!window.supabase){
+   throw new Error('Supabase library load nahi hui. Internet check karein.');
+  }
+
+  const client = window.supabase.createClient(
+   SUPABASE_URL,
+   SUPABASE_PUBLIC_KEY,
+   {
+    auth: {
+     persistSession: true,
+     autoRefreshToken: true,
+     detectSessionInUrl: true,
+     flowType: 'pkce',
+     storage: window.localStorage
+    }
+   }
+  );
+
+  // Google login
+  loginBtn.addEventListener('click', async function(){
+
+   msg.textContent = '';
+   loginBtn.disabled = true;
+   loginBtn.textContent = 'Connecting...';
+
+   try {
+
+    const redirectURL =
+     window.location.origin + window.location.pathname;
+
+    const { error } = await client.auth.signInWithOAuth({
+     provider: 'google',
+     options: {
+      redirectTo: redirectURL,
+      queryParams: {
+       prompt: 'select_account'
+      }
+     }
+    });
+
+    if(error){
+     throw error;
+    }
+
+   } catch(error){
+
+    msg.textContent = error.message;
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Continue with Google';
+
+   }
+
+  });
+
+  // Sign out
+  document.getElementById('nexoraSignOut')
+   .addEventListener('click', async function(){
+
+    const { error } = await client.auth.signOut();
+
+    if(error){
+     msg.textContent = error.message;
+     return;
+    }
+
+    showAccount(null);
+
+   });
+
+  // Session updates
+  client.auth.onAuthStateChange(function(event, session){
+
+   console.log('NEXORA Auth:', event);
+
+   showAccount(session?.user || null);
+
+  });
+
+  // Check existing login session
+  const { data, error } = await client.auth.getSession();
+
+  if(error){
+   throw error;
+  }
+
+  showAccount(data.session?.user || null);
+
+ } catch(error){
+
+  gate.style.display = 'flex';
+  msg.textContent = 'Authentication error: ' + error.message;
+
+  console.error('NEXORA Authentication:', error);
+
+ }
+
 })();
 </script>
+
 <style>
-#nexoraAuthGate button:disabled{opacity:.65;cursor:wait}
+#nexoraAuthGate button:disabled{
+ opacity:.65;
+ cursor:wait;
+}
 </style>
 
 </body>
